@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Esperienza interattiva sull’AI Act applicato alla scuola: rischi, casi, checklist e decision tree.">
+  <title>AI Act &amp; Scuola — Dalla norma alle scelte didattiche</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="AI Act e Scuola, torna all'inizio">AI ACT <span>&amp; SCUOLA</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Navigazione principale">
+      <a href="#timeline">Date</a><a href="#rischio">Rischio</a><a href="#casi">Casi</a><a href="#checklist">Checklist</a><a href="#decision-tree">Decision tree</a>
+    </nav>
+  </header>
+
+  <main id="contenuto">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">Dalla norma alle scelte didattiche</p>
+        <h1>L’IA può supportare.<br><span>La responsabilità resta umana.</span></h1>
+        <p class="lead">Un percorso operativo per capire quando l’IA scolastica è un aiuto, quando richiede garanzie elevate e quando non deve essere usata.</p>
+        <div class="hero-actions"><a class="button primary" href="#casi">Esplora i casi</a><a class="button secondary" href="#decision-tree">Valuta un uso</a><a class="button article-link" href="../articolo.html">← Torna all’articolo</a></div>
+      </div>
+      <div class="hero-path" aria-label="Percorso: norma, contesto, rischio, supervisione, scelta">
+        <span>Norma</span><i>→</i><span>Contesto</span><i>→</i><span>Rischio</span><i>→</i><span>Supervisione</span><i>→</i><strong>Scelta</strong>
+      </div>
+    </section>
+
+    <section class="section" id="timeline">
+      <div class="section-heading"><p class="eyebrow">Timeline essenziale</p><h2>Le date cambiano gli obblighi</h2><p>Entrata in vigore e applicabilità non coincidono. Seleziona una data per leggerne la rilevanza scolastica.</p></div>
+      <div class="timeline" role="list">
+        <button class="time-point" data-date="2024" aria-pressed="false"><b>1 ago 2024</b><span>Entrata in vigore</span></button>
+        <button class="time-point" data-date="2025" aria-pressed="false"><b>2 feb 2025</b><span>Art. 4 e divieti</span></button>
+        <button class="time-point" data-date="2026" aria-pressed="false"><b>2 ago 2026</b><span>Applicazione generale</span></button>
+        <button class="time-point" data-date="2027" aria-pressed="false"><b>2 dic 2027</b><span>Alto rischio scuola</span></button>
+      </div>
+      <div class="detail-panel" id="timeline-detail" aria-live="polite">Seleziona una tappa.</div>
+    </section>
+
+    <section class="section tinted" id="rischio">
+      <div class="section-heading"><p class="eyebrow">Mappa orientativa di rischi, obblighi e livelli di attenzione</p><h2>Obblighi e livello di attenzione dipendono dall’uso</h2><p>Questa non è una scala di quattro categorie giuridiche. L’AI Act distingue pratiche vietate, sistemi ad alto rischio e specifici obblighi di trasparenza; gli altri utilizzi non sono automaticamente classificati come alto rischio. Contano finalità, contesto, persone e influenza sull’esito.</p></div>
+      <div class="risk-scale">
+        <article class="risk low"><span>ALTRI UTILIZZI</span><h3>Non automaticamente alto rischio</h3><p>Materiali, idee ed esercizi generali, con revisione docente.</p></article>
+        <article class="risk transparent"><span>OBBLIGO TRASVERSALE</span><h3>Trasparenza</h3><p>L’art. 50 può applicarsi a chatbot e contenuti sintetici indipendentemente dal livello di rischio.</p></article>
+        <article class="risk high"><span>CLASSIFICAZIONE AI ACT</span><h3>Alto rischio</h3><p>Accesso, assegnazione, valutazione, livello e proctoring.</p></article>
+        <article class="risk banned"><span>DIVIETO AI ACT</span><h3>Pratiche vietate</h3><p>Per esempio inferenza delle emozioni a scuola, salvo eccezioni.</p></article>
+      </div>
+      <div class="school-locus">
+        <h3>Scuola, docente e IA</h3>
+        <p>La scuola è normalmente il <strong>deployer</strong>: definisce finalità e condizioni d’uso e predispone la supervisione. Il docente opera in questo quadro, nel rispetto delle policy della scuola e delle proprie responsabilità professionali.</p>
+      </div>
+    </section>
+
+    <section class="section" id="casi">
+      <div class="section-heading"><p class="eyebrow">Esplora i casi</p><h2>La stessa tecnologia può avere un inquadramento diverso a seconda della finalità</h2><p>Filtra gli scenari e apri una scheda. L’inquadramento è orientativo e dipende dal caso concreto.</p></div>
+      <div class="filters" role="group" aria-label="Filtra casi per livello di attenzione">
+        <button class="filter active" data-filter="tutti" aria-pressed="true">Tutti</button>
+        <button class="filter" data-filter="ordinario" aria-pressed="false">Supporto/preparatorio</button>
+        <button class="filter" data-filter="attenzione" aria-pressed="false">Da valutare</button>
+        <button class="filter" data-filter="alto" aria-pressed="false">Alto rischio</button>
+        <button class="filter" data-filter="vietato" aria-pressed="false">Vietato</button>
+      </div>
+      <div class="case-grid" id="case-grid"></div>
+      <dialog id="case-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="Chiudi">×</button><div id="dialog-content"></div></dialog>
+    </section>
+
+    <section class="section compare-section" id="supporto">
+      <div class="section-heading"><p class="eyebrow">Supportare ≠ decidere</p><h2>Due percorsi, garanzie molto diverse</h2></div>
+      <div class="path-compare">
+        <article class="good-path"><h3>Percorso responsabile</h3><div><span>IA propone</span><i>→</i><span>Docente verifica</span><i>→</i><strong>Decisione motivata</strong></div><p>La persona comprende, confronta, corregge e può rifiutare l’output.</p></article>
+        <article class="bad-path"><h3>Percorso critico</h3><div><span>IA decide</span><i>→</i><strong>Effetto significativo</strong></div><p>Un passaggio umano solo formale non rende la supervisione effettiva.</p></article>
+      </div>
+    </section>
+
+    <section class="section two-topics">
+      <article id="literacy"><p class="eyebrow">Art. 4</p><h2>AI literacy</h2><p>Provider e deployer adottano misure per sostenerne lo sviluppo, tenendo conto di conoscenze, esperienza, formazione, contesto d’uso e destinatari.</p><ul><li>Riconoscere divieti e alto rischio</li><li>Proteggere dati e prompt</li><li>Verificare errori, bias e fonti</li><li>Gestire incidenti e contestazioni</li></ul></article>
+      <article id="trasparenza"><p class="eyebrow">Art. 50</p><h2>Trasparenza</h2><p>Rendere visibile l’IA è il primo passo, non l’ultimo.</p><ul><li>Dichiarare la natura del chatbot</li><li>Segnalare contenuti sintetici e deepfake</li><li>Spiegare finalità e ruolo dell’output</li><li>Indicare controllo umano e reclamo</li></ul></article>
+    </section>
+
+    <section class="section tinted" id="gdpr">
+      <div class="section-heading"><p class="eyebrow">Due verifiche coordinate</p><h2>AI Act + GDPR</h2></div>
+      <div class="dual-law"><article><h3>AI Act</h3><p>Classifica il sistema e disciplina divieti, alto rischio, ruoli e trasparenza.</p><b>FRIA — Fundamental Rights Impact Assessment</b><p>Valuta l’impatto dell’uso di <strong>determinati sistemi di IA ad alto rischio</strong> sui diritti fondamentali.</p><p><strong>Quando serve:</strong> nei casi previsti dall’art. 27 AI Act per i soggetti tenuti all’obbligo, tra cui soggetti di diritto pubblico e operatori che forniscono servizi pubblici quando ricorrono le condizioni previste. Non è richiesta per ogni sistema di IA.</p></article><div class="plus">+</div><article><h3>GDPR</h3><p>Governa base giuridica, dati, finalità, minimizzazione, sicurezza e diritti.</p><b>DPIA — Data Protection Impact Assessment</b><p>Valuta i rischi derivanti dal trattamento dei dati personali.</p><p><strong>Quando serve:</strong> quando ricorrono i presupposti dell’art. 35 GDPR e il trattamento può comportare un <strong>rischio elevato</strong> per i diritti e le libertà delle persone. Non è richiesta automaticamente per ogni utilizzo dell’IA.</p></article></div>
+      <div class="callout"><p><strong>FRIA e DPIA non sono sinonimi.</strong> Valutano profili di rischio differenti e, quando entrambe sono necessarie, devono essere coordinate.</p><p><strong>In pratica:</strong> l’uso dell’IA a scuola non comporta automaticamente né DPIA né FRIA. Occorre prima verificare finalità del sistema, dati trattati, livello di rischio e applicabilità degli specifici obblighi normativi.</p></div>
+    </section>
+
+    <section class="section" id="checklist">
+      <div class="section-heading"><p class="eyebrow">Prima di adottare</p><h2>Otto verifiche che rendono visibili le scelte</h2><p>Spunta i passaggi completati. Lo stato resta solo sul dispositivo durante la sessione.</p></div>
+      <div class="check-progress"><progress id="progress" max="8" value="0">0 su 8</progress><span id="progress-label">0/8</span></div>
+      <div class="check-grid" id="check-grid"></div>
+      <button class="text-button" id="reset-checks">Azzera checklist</button>
+    </section>
+
+    <section class="section decision" id="decision-tree">
+      <div class="section-heading"><p class="eyebrow">Orientamento operativo</p><h2>Decision tree: dalla finalità alla scelta</h2><p>Rispondi a una domanda per volta. Il risultato orienta la valutazione, non la sostituisce.</p></div>
+      <div class="tree-card" id="tree-card" aria-live="polite"></div>
+      <p class="legal-note">Questo strumento non costituisce un parere legale. La valutazione deve essere effettuata sul caso concreto.</p>
+    </section>
+
+    <section class="section sources" id="fonti">
+      <div class="section-heading"><p class="eyebrow">Fonti principali</p><h2>Partire sempre dal testo ufficiale</h2></div>
+      <div class="source-links">
+        <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=it" target="_blank" rel="noopener">AI Act — Reg. (UE) 2024/1689</a>
+        <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32026R1744" target="_blank" rel="noopener">Modifiche — Reg. (UE) 2026/1744</a>
+        <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=it" target="_blank" rel="noopener">GDPR — Reg. (UE) 2016/679</a>
+        <a href="https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act" target="_blank" rel="noopener">Commissione europea — Navigating the AI Act</a>
+        <a href="https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers" target="_blank" rel="noopener">Commissione europea — AI Literacy: Questions &amp; Answers</a>
+        <a href="https://www.mim.gov.it/-/decreto-ministeriale-n-166-del-9-agosto-2025" target="_blank" rel="noopener">MIM — DM 166/2025 e Linee guida</a>
+        <a href="https://www.garanteprivacy.it/temi/scuola" target="_blank" rel="noopener">Garante — Scuola e privacy</a>
+      </div>
+      <p class="updated">Contenuti aggiornati al 14 agosto 2026.</p>
+    </section>
+
+    <aside class="methodology-note" aria-labelledby="methodology-title">
+      <h2 id="methodology-title">Trasparenza metodologica sull’impiego dell’IA</h2>
+      <p>Questa risorsa è stata realizzata con il supporto di strumenti di intelligenza artificiale generativa. L’architettura dei contenuti, la selezione delle fonti, la revisione, la verifica e la validazione sono state curate dall’autrice secondo un approccio Human-in-the-Loop, che mantiene il controllo editoriale e assume la responsabilità scientifica e didattica dei contenuti.</p>
+    </aside>
+  </main>
+
+  <footer><p>AI Act &amp; Scuola · Risorsa formativa · Human-in-the-Loop</p><a href="#top">Torna all’inizio ↑</a></footer>
+</body>
+</html>
