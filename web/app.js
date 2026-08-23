@@ -40,7 +40,7 @@ checkGrid.addEventListener('change',updateProgress);document.querySelector('#res
 
 const tree=document.querySelector('#tree-card');
 const steps={
-  start:{q:'La pratica rientra in un divieto dell’art. 5, per esempio l’inferenza delle emozioni a scuola?',a:[['Sì','stop'],['No','impact']]},
+  start:{q:'L’uso dell’IA che stai valutando rientra in un divieto dell’art. 5?',note:'Ad esempio: inferenza delle emozioni in ambito scolastico.',a:[['Sì','stop'],['No','impact']]},
   impact:{q:'Incide su accesso, ammissione, assegnazione, livello, valutazione o prove?',a:[['Sì','high'],['No','data']]},
   data:{q:'Tratta dati personali o utilizza profilazione?',a:[['Sì','privacy'],['No','oversight']]},
   oversight:{q:'La supervisione è reale: competenza, tempo, autorità e possibilità di rifiuto?',a:[['Sì','adopt'],['No','redesign']]}
@@ -48,7 +48,7 @@ const steps={
 const results={stop:['Non usare','Una pratica vietata non diventa lecita grazie a una firma umana. Verificare l’eventuale eccezione tassativa con competenze appropriate.'],high:['Verifica l’alto rischio','Controllare finalità prevista, Allegato III, art. 6(3), conformità del sistema, obblighi del deployer e applicabilità. Verificare inoltre se ricorrono i presupposti dell’art. 27 per la FRIA.'],privacy:['Valuta protezione dati e impatti','Definire base giuridica, minimizzazione, ruoli e sicurezza. Valutare se è necessaria una DPIA ai sensi dell’art. 35 GDPR e, separatamente, verificare se ricorrono i presupposti dell’art. 27 AI Act per la FRIA.'],adopt:['Proseguire con la valutazione di adozione','Questo esito non è un via libera. Completare la checklist verificando anche trasparenza, AI literacy, sicurezza, contratto, accessibilità, informazione, monitoraggio e riesame del caso concreto.'],redesign:['Riprogettare o non adottare','La supervisione formale non basta. Ridurre l’influenza dell’output e assegnare controllo reale a una persona competente.']};
 function showTree(key='start'){
   if(results[key]){const [title,text]=results[key];tree.className='tree-card result';tree.innerHTML=`<p class="eyebrow">Esito orientativo</p><h3>${title}</h3><p>${text}</p><div class="tree-actions"><button data-next="start">Ricomincia</button></div>`}
-  else{const step=steps[key];tree.className='tree-card';tree.innerHTML=`<p class="eyebrow">Domanda</p><h3>${step.q}</h3><div class="tree-actions">${step.a.map(([label,next],i)=>`<button class="${i?'alt':''}" data-next="${next}">${label}</button>`).join('')}</div>`}
+  else{const step=steps[key];tree.className='tree-card';tree.innerHTML=`<p class="eyebrow">Domanda</p><h3>${step.q}</h3>${step.note?`<p class="tree-example">${step.note}</p>`:''}<div class="tree-actions">${step.a.map(([label,next],i)=>`<button class="${i?'alt':''}" data-next="${next}">${label}</button>`).join('')}</div>`}
   tree.querySelectorAll('[data-next]').forEach(button=>button.addEventListener('click',()=>showTree(button.dataset.next)));
 }
 showTree();
